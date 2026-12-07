@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2f3f6">
+<meta name="robots" content="noindex">
+<title>Punchlist · Download</title>
+<link rel="icon" href="icon.png">
+<style>
+:root{color-scheme:light dark;--bg:#f2f3f6;--card:#fff;--ink:#0e1220;--mute:#5d6478;--acc:#2347ff;--soft:#e6eaff}
+@media (prefers-color-scheme:dark){:root{--bg:#07080d;--card:#11131c;--ink:#eef0f7;--mute:#9298ab;--acc:#7d95ff;--soft:#161d3d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;justify-content:center;padding:40px 20px}
+main{max-width:420px;width:100%;text-align:center}
+img{width:112px;height:112px;border-radius:28px;box-shadow:0 18px 36px -18px rgba(35,71,255,.7)}
+h1{font-size:34px;letter-spacing:-.03em;margin:20px 0 4px}
+.sub{color:var(--mute);margin:0 0 28px}
+a.btn{display:block;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:16px;border-radius:16px}
+@media (prefers-color-scheme:dark){a.btn{color:#050a24}}
+.card{background:var(--card);border-radius:20px;padding:18px 20px;margin-top:22px;text-align:left;font-size:14.5px;color:var(--mute)}
+.card b{color:var(--ink)}
+ol{margin:8px 0 0;padding-left:20px}li{margin:6px 0}
+.ver{font-size:13px;color:var(--mute);margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="Punchlist icon">
+  <h1>Punchlist</h1>
+  <p class="sub">Task reminders for Android</p>
+  <a class="btn" href="Punchlist.apk">Download for Android</a>
+  <div class="card"><b>Installing</b>
+    <ol>
+      <li>Tap <b>Download for Android</b> on your Android phone.</li>
+      <li>Open the downloaded file. If Android asks, allow installs from your browser.</li>
+      <li>If Play Protect warns you, tap <b>More details</b>, then <b>Install anyway</b>.</li>
+      <li>Open Punchlist and allow notifications so reminders can reach you.</li>
+    </ol>
+    <p style="margin:12px 0 0">To update later, download again from this page. It installs over the old version and keeps your tasks.</p>
+  </div>
+  <div class="ver" id="ver"></div>
+</main>
+<script>fetch('version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{document.getElementById('ver').textContent='Version 1.0.'+v.build}).catch(()=>{})</script>
+</body>
+</html>
