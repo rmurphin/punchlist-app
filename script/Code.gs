@@ -57,7 +57,8 @@ function tasks_(ss) {
     sh.getRange(1, 1, 1, H.length).setValues([H]).setFontWeight('bold'); sh.setFrozenRows(1);
     [80, 320, 140, 90, 85, 130, 60, 260, 110].forEach(function (w, i) { sh.setColumnWidth(i + 1, w); });
     sh.getRange('C2:C').setNumberFormat('@');
-    sh.getRange('E2:E').insertCheckboxes(); sh.getRange('G2:G').insertCheckboxes();
+    var box = SpreadsheetApp.newDataValidation().requireCheckbox().build();  // checkboxes without values, so new rows go right under the list
+    sh.getRange('E2:E').setDataValidation(box); sh.getRange('G2:G').setDataValidation(box);
   }
   return sh;
 }
